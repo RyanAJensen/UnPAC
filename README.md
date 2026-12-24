@@ -23,8 +23,8 @@ Uses an HHI-style concentration formula: a rep whose donations are dominated by 
 - **0** — donations distributed across many non-regulatory industries
 - **100** — heavily concentrated in one high-influence sector
 
-### Voting Alignment Score (0–100)
-Measures whether a rep's floor votes and bill sponsorships align with the interests of their donor industries.
+### Voting Influence Score (0–100)
+This score summarizes support for legislation in issue areas associated with donor industries. It cannot establish what a donor wanted or why the representative voted a particular way.
 
 Voting actions are weighted by signal strength:
 | Action | Weight |
@@ -35,11 +35,11 @@ Voting actions are weighted by signal strength:
 | Co-sponsored | +0.2 |
 | Not Voting / Present | 0 |
 
-Donor sectors are mapped to bill categories (e.g. "pharma" → Healthcare, "oil/gas" → Energy). The score is a donor-weighted average of alignment across matched categories.
+UnPAC matches donor sectors to bill categories, such as pharma to Healthcare and oil and gas to Energy. It weights each matching category by the sector's share of donations. Sectors without matching actions drop out of the calculation.
 
-- **0** — consistently votes against donor industry interests
-- **50** — neutral or no clear pattern
-- **100** — consistently votes in favor of donor industry interests
+For example, a representative with health sector donors and one Yes and one No vote on healthcare bills scores **50** when those are the only matching actions. If both entries are Present or Not Voting, the app hides the score. It also hides the score when donor data is missing or no sector matches the legislative record.
+
+Run `npm test` with Node.js 22.7 or later to check these cases and the sector weighting. The tests run offline without API keys.
 
 ## AI conflict analysis
 
